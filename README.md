@@ -1,240 +1,349 @@
-# Agency Swarm GitHub Template
+# ContentPlannerAgency
 
-A production-ready template for deploying [Agency Swarm](https://github.com/VRSEN/agency-swarm) agencies with Docker containerization and automated deployment to the [Agencii](https://agencii.ai/) cloud platform.
+A fully autonomous multi-agent system built with Agency Swarm that generates comprehensive 30-day content calendars including hooks, captions, CTAs, visual directions, tone optimization, reviewer feedback, and Airtable export functionality.
 
-**🌐 [Agencii](https://agencii.ai/)** - The official cloud platform for Agency Swarm deployments  
-**🔗 [GitHub App](https://github.com/apps/agencii)** - Automated deployment integration
+## 🎯 Overview
 
----
+ContentPlannerAgency transforms high-level client briefs into fully developed, platform-optimized social media content ready for scheduling and publication. The system uses 6 specialized AI agents working in a sequential pipeline to ensure quality and consistency.
+
+## 🤖 Agents
+
+### 1. ClientIntakeAgent
+**Role**: Client brief processing and structuring  
+**Input**: Free-text client brief  
+**Output**: Structured JSON profile with brand details, audience, goals, platforms, tone
+
+### 2. ContentStrategistAgent
+**Role**: Strategic content planning  
+**Input**: Client profile JSON  
+**Output**: 30-day content calendar with post metadata and creative direction
+
+### 3. HookSpecialistAgent
+**Role**: Attention-grabbing hook creation  
+**Input**: Individual post requirements  
+**Output**: 3 platform-optimized hook options per post
+
+### 4. CopywriterAgent
+**Role**: Caption, CTA, and hashtag writing  
+**Input**: Post details + hooks  
+**Output**: Complete post copy with selected hook, caption, CTA, hashtags
+
+### 5. ReviewerAgent
+**Role**: Quality assurance and content improvement  
+**Input**: Complete post from copywriter  
+**Output**: Reviewed and improved content with score (1-10) and notes
+
+### 6. ExporterAgent
+**Role**: Content delivery to external systems  
+**Input**: Final reviewed content  
+**Output**: Content exported to Airtable with status confirmation
+
+## 📋 Communication Flow
+
+```
+ClientIntakeAgent → ContentStrategistAgent → HookSpecialistAgent → 
+CopywriterAgent → ReviewerAgent → ExporterAgent
+```
+
+This sequential pipeline ensures each specialized agent completes their task before passing work to the next agent.
 
 ## 🚀 Quick Start
 
-### 1. Use This Template
+### Prerequisites
 
-Click **"Use this template"** to create your own repository, or:
+- Python 3.12+
+- OpenAI API key
+- Airtable account (for export functionality)
 
-```bash
-git clone https://github.com/your-username/agency-github-template.git
-cd agency-github-template
-```
+### Installation
 
-> **🌐 For Production**: Sign up at [agencii.ai](https://agencii.ai/) and use this template for automated cloud deployment
+1. **Clone or download this repository**
 
-### 2. Install Dependencies
+2. **Create virtual environment**
+   ```bash
+   python3 -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+3. **Install dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-### 3. Set Up Environment Variables
+4. **Configure environment variables**
+   ```bash
+   cp .env.template .env
+   ```
+   
+   Edit `.env` and add your API keys:
+   ```
+   OPENAI_API_KEY=your_openai_api_key_here
+   AIRTABLE_API_KEY=your_airtable_api_key_here
+   AIRTABLE_BASE_ID=your_airtable_base_id_here
+   AIRTABLE_TABLE_NAME=Content_Calendar
+   ```
 
-Create a `.env` file in the root directory:
+### Running the Agency
 
-```bash
-# Required
-OPENAI_API_KEY=your_openai_api_key_here
-
-# Optional - Add any additional API keys your agents need
-# EXAMPLE_API_KEY=your_api_key_here
-```
-
-### 4. Test the Example Agency
+#### Option 1: Interactive Terminal Demo
 
 ```bash
 python agency.py
 ```
 
-This runs the example agency in terminal mode for testing.
+This launches an interactive terminal where you can provide your client brief and receive the complete 30-day content plan.
 
-> **💡 Pro Tip**: For creating your own agency, open this template in [Cursor IDE](https://cursor.sh/) and use the AI assistant with the `.cursor/rules/workflow.mdc` file for automated agency creation!
+#### Option 2: Programmatic Workflow
 
----
-
-## 🏗️ Project Structure
-
-```
-agency-github-template/
-├── agency.py                 # Main entry point
-├── requirements.txt          # Python dependencies
-├── Dockerfile               # Container configuration
-├── .env                     # Environment variables (create this)
-├── example_agent/           # Your agency folder
-    ├── __init__.py
-    ├── example_agent.py
-    ├── instructions.md
-    ├── files/               # Local files accessible to the agent (via files_folder)
-    └── tools/
-        └── ExampleTool.py
-├── example_agent2/
-├── agency_manifesto.md  # Shared instructions
-├── requirements.txt
-├── .env
-└──...
+```bash
+python workflows/content_plan_workflow.py
 ```
 
----
+This runs the example workflow with a pre-defined brief. You can also provide a custom brief:
 
-## 🔧 Creating Your Own Agency
+```bash
+python workflows/content_plan_workflow.py "Your custom brief here..."
+```
 
-### 🤖 **AI-Assisted Agency Creation with Cursor**
+## 📝 Example Client Brief
 
-This template includes **AI-powered agency creation** using Cursor IDE:
+```
+Brand Name: EcoTech Solutions
 
-1. **Open this project in Cursor IDE**
+Audience: Environmentally conscious consumers aged 25-45, tech-savvy professionals 
+interested in sustainable living and green technology innovations.
 
-2. **Use the AI Assistant** to create your agency by referencing:
-   ```
-   📁 .cursor/rules/workflow.mdc
-   ```
-3. **Simply ask the AI:**
+Goals: Increase brand awareness, drive website traffic, generate leads for our 
+eco-friendly smart home products, and position ourselves as thought leaders in 
+sustainable technology.
 
-   > "Create a new agency using the .cursor workflow"
+Platforms: Instagram, LinkedIn, TikTok
 
-   The AI will guide you through the complete 7-step process:
+Tone: Professional yet approachable, optimistic, educational, and inspiring.
 
-   - ✅ PRD Creation
-   - ✅ Folder Structure Setup
-   - ✅ Tool Development
-   - ✅ Agent Creation
-   - ✅ Agency Configuration
-   - ✅ Testing & Validation
-   - ✅ Iteration & Refinement
+Notes: Launching a new solar panel integration system next month. Focus on 
+practical sustainability tips, behind-the-scenes content, customer success stories, 
+and industry trends. Avoid greenwashing language.
+```
 
-### 📋 **What the AI Will Do For You**
+## 🔧 Airtable Setup
 
-The AI assistant will automatically:
+### Required Table Schema
 
-- Create proper folder structures
-- Generate agent classes and instructions
-- Build custom tools with full functionality
-- Set up communication flows
-- Create the main agency file
-- Test everything to ensure it works
+Create an Airtable table with the following fields:
 
-### 🚀 **Manual Alternative (Advanced Users)**
+| Field Name | Field Type | Description |
+|------------|------------|-------------|
+| Post ID | Single line text | Unique identifier (e.g., "day_1") |
+| Day | Number | Day number (1-30) |
+| Platform | Single select | Instagram, LinkedIn, TikTok, etc. |
+| Post Type | Single line text | Carousel, Reel, Video, etc. |
+| Objective | Single line text | Engagement, Awareness, Conversion, etc. |
+| Hook | Long text | Selected hook text |
+| Caption | Long text | Full caption copy |
+| CTA | Long text | Call-to-action text |
+| Hashtags | Long text | Strategic hashtags |
+| Visual Direction | Long text | Visual guidance for designers |
+| Reviewer Score | Number | Quality score (1-10) |
+| Reviewer Notes | Long text | Reviewer feedback |
+| Export Status | Single line text | Pending, Uploaded, Failed |
 
-If you prefer manual setup, replace the `ExampleAgency/` folder with your own agency structure following the Agency Swarm conventions.
+### Getting Airtable Credentials
 
-### Agency Structure Requirements
+1. **API Key**: Create a Personal Access Token at https://airtable.com/create/tokens
+   - Required scopes: `data.records:read`, `data.records:write`
 
-Your agency must follow this structure:
+2. **Base ID**: Found in your Airtable API documentation or URL
+   - Format: `appXXXXXXXXXXXXXX`
 
-- **Agency Folder**: Contains all agents and manifesto
-- **Agent Folders**: Each agent has its own folder with:
-  - `AgentName.py` - Agent class definition
-  - `instructions.md` - Agent-specific instructions
-  - `tools/` - Folder containing agent tools
-- **agency_manifesto.md** - Shared instructions for all agents
+3. **Table Name**: The exact name of your table (case-sensitive)
 
----
+## 📁 Project Structure
 
-## 🚀 Production Deployment with Agencii
+```
+/workspace/
+├── agency.py                      # Main agency configuration
+├── shared_instructions.md         # Shared context for all agents
+├── requirements.txt               # Python dependencies
+├── .env.template                  # Environment variables template
+├── clientintakeagent/
+│   ├── __init__.py
+│   ├── clientintakeagent.py      # Agent definition
+│   └── instructions.md            # Agent-specific instructions
+├── contentstrategistagent/
+│   ├── __init__.py
+│   ├── contentstrategistagent.py
+│   └── instructions.md
+├── hookspecialistagent/
+│   ├── __init__.py
+│   ├── hookspecialistagent.py
+│   └── instructions.md
+├── copywriteragent/
+│   ├── __init__.py
+│   ├── copywriteragent.py
+│   └── instructions.md
+├── revieweragent/
+│   ├── __init__.py
+│   ├── revieweragent.py
+│   └── instructions.md
+├── exporteragent/
+│   ├── __init__.py
+│   ├── exporteragent.py
+│   ├── instructions.md
+│   └── tools/
+│       ├── __init__.py
+│       └── AirtableExportTool.py # Airtable export tool
+└── workflows/
+    └── content_plan_workflow.py   # Orchestration script
+```
 
-### **🌐 Deploy to Agencii Cloud Platform**
+## 🎨 Platform-Specific Features
 
-For production deployment, use the [Agencii](https://agencii.ai/) platform:
+### Instagram
+- Visual storytelling focus
+- 10-15 strategic hashtags
+- Story-driven captions (125-150 words)
+- Engagement-oriented CTAs
 
-#### **Step 1: Create Account & Use Template**
+### LinkedIn
+- Professional thought leadership
+- 3-5 industry hashtags
+- Insight-driven content (150-200 words)
+- B2B focused messaging
 
-1. **Sign up** at [agencii.ai](https://agencii.ai/)
-2. **Use this template** to create your repository
-3. **Develop your agency** using Cursor IDE with `.cursor` workflow
+### TikTok
+- Trend-aware hooks
+- Short, punchy captions (100-150 characters)
+- Entertainment-education blend
+- Viral-optimized language
 
-#### **Step 2: Install GitHub App**
+### Facebook
+- Community-focused content
+- Longer-form storytelling (100-200 words)
+- Minimal hashtags (2-3)
+- Diverse demographic appeal
 
-1. **Install** the [Agencii GitHub App](https://github.com/apps/agencii)
-2. **Grant permissions** to your repository
-3. **Configure** environment variables in Agencii dashboard
+## ⚙️ Configuration
 
-#### **Step 3: Deploy**
+### Model Settings
 
-1. **Push to main branch** - Agencii automatically detects and deploys
-2. **Monitor deployment** in your Agencii dashboard
-3. **Access your live agency** via provided endpoints
+All agents use `gpt-4o-mini` by default with `temperature=0.3` for consistent, reliable outputs.
 
-### **🔄 Automatic Deployments**
+To change the model, edit the agent files (e.g., `clientintakeagent/clientintakeagent.py`):
 
-- **Auto-deploy** on every push to `main` branch
-- **Zero-downtime** deployments with rollback capability
-- **Environment management** through Agencii dashboard
+```python
+model="gpt-4o-mini",  # Change to your preferred model
+```
 
----
+### Workflow Customization
 
-## 🔨 Development Workflow
+To modify the agent workflow, edit `agency.py`:
 
-### **🎯 Recommended: AI-Assisted Development**
+```python
+communication_flows=[
+    (clientintakeagent, contentstrategistagent),
+    (contentstrategistagent, hookspecialistagent),
+    # Add or modify flows here
+],
+```
 
-1. **Open Cursor IDE** with this template
-2. **Ask the AI**: _"Create a new agency using the .cursor workflow"_
-3. **Follow the guided process** - the AI handles everything automatically
-4. **Test your agency**: `python agency.py`
-5. **Deploy to production**: Install [Agencii GitHub App](https://github.com/apps/agencii) and push to main
+## 🧪 Testing
 
-### **⚙️ Manual Development (Advanced)**
+### Test AirtableExportTool
 
-If you prefer hands-on development:
+```bash
+python exporteragent/tools/AirtableExportTool.py
+```
 
-1. **Create Tools**: Build agent tools in `tools/` folders
-2. **Configure Agents**: Write `instructions.md` and agent classes
-3. **Test Locally**: Run `python agency.py`
-4. **Deploy**: Push to your preferred platform
+Expected output (without API keys):
+```json
+{"status": "failed", "error": "AIRTABLE_API_KEY not found in environment variables"}
+```
 
-The `.cursor/rules/workflow.mdc` file contains the complete development specifications for manual implementation.
+### Validate Agency Structure
 
----
+```bash
+python -c "from agency import create_agency; agency = create_agency(); print(f'✓ Agency: {agency.name}'); print(f'✓ Agents: {len(agency.agents)}')"
+```
 
-## 📚 Key Features
+Expected output:
+```
+✓ Agency: ContentPlannerAgency
+✓ Agents: 6
+```
 
-- **🌐 Agencii Cloud Deploy**: One-click deployment to [Agencii platform](https://agencii.ai/)
-- **🤖 AI-Assisted Creation**: Built-in Cursor IDE workflow for automated agency development
-- **🔄 Auto-Deploy**: Automatic deployment on push to main branch
-- **🚀 Ready-to-Deploy**: Dockerfile and requirements included
-- **🔧 Modular Structure**: Easy to customize and extend
-- **🛠️ Example Implementation**: Complete working example
-- **📦 Container Ready**: Docker configuration for any platform
-- **🔒 Environment Management**: Secure API key handling via Agencii dashboard
-- **🧪 Local Testing**: Terminal demo for development
-- **📋 Guided Workflow**: 7-step process with AI assistance
+## 🐛 Troubleshooting
 
----
+### Issue: "Module not found" errors
 
-## 📖 Learn More
+**Solution**: Ensure virtual environment is activated
+```bash
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
 
-- **[Agency Swarm Documentation](https://agency-swarm.ai/)**
-- **[Agency Swarm GitHub](https://github.com/VRSEN/agency-swarm)**
+### Issue: Airtable export fails
 
----
+**Solution**: Verify environment variables
+```bash
+python -c "import os; from dotenv import load_dotenv; load_dotenv(); print('AIRTABLE_API_KEY:', 'SET' if os.getenv('AIRTABLE_API_KEY') else 'MISSING')"
+```
+
+### Issue: Agent responses are repetitive
+
+**Solution**: Adjust temperature in agent configuration
+```python
+model_settings=ModelSettings(
+    temperature=0.5,  # Increase for more variety
+)
+```
+
+## 📊 Expected Output
+
+After processing a client brief, you'll receive:
+
+1. **Structured Client Profile** (JSON)
+2. **30-Day Content Calendar** (30 post objects)
+3. **Complete Content for Each Post**:
+   - Optimized hook
+   - Platform-specific caption
+   - Clear CTA
+   - Strategic hashtags
+   - Visual direction
+   - Quality score and reviewer notes
+4. **Airtable Export Status**:
+   - Total records uploaded
+   - Success/failure count
+   - Batch details
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Submit a pull request
+This agency follows the Agency Swarm framework conventions. To modify or extend:
+
+1. **Add new tools**: Create tool files in `agentname/tools/`
+2. **Modify instructions**: Edit `agentname/instructions.md`
+3. **Change workflow**: Update communication flows in `agency.py`
+4. **Add agents**: Use `agency-swarm create-agent-template`
+
+## 📚 Resources
+
+- [Agency Swarm Documentation](https://agency-swarm.ai)
+- [OpenAI API Documentation](https://platform.openai.com/docs)
+- [Airtable API Documentation](https://airtable.com/developers/web/api/introduction)
+
+## 📄 License
+
+This project is built using the Agency Swarm framework. See framework documentation for licensing details.
+
+## ✅ Quality Standards
+
+- All content is grammatically correct and professionally written
+- Hooks create genuine curiosity without clickbait
+- CTAs are clear, specific, and actionable
+- Hashtags are strategic and relevant
+- Reviewer scores below 7/10 trigger automatic revision
+- Export failures preserve content in conversation history
 
 ---
 
-## ⚡ Quick Tips
-
-- **Start Small**: Begin with 1-2 agents and expand
-- **Test Tools**: Each tool should work independently
-- **Clear Instructions**: Write detailed agent instructions
-- **Environment Setup**: Always use `.env` for API keys
-- **Documentation**: Update instructions as you develop
-
----
-
-**Ready to build your AI agency?** 🤖✨
-
-### 🌐 **Production Route (Recommended)**
-
-1. **Sign up** at [agencii.ai](https://agencii.ai/)
-2. **Use this template** to create your repository
-3. **Install** [Agencii GitHub App](https://github.com/apps/agencii)
-4. **Push to main** → Automatic deployment!
-
-### 🛠️ **Development Route**
-
-Open this template in **Cursor IDE** and ask the AI to create your agency using the `.cursor` workflow. The AI will handle everything from setup to testing automatically!
-
-For manual development, replace the `ExampleAgency` with your own implementation and start deploying intelligent agent systems!
+**ContentPlannerAgency** - Autonomous 30-day content planning powered by Agency Swarm
